@@ -12,14 +12,14 @@ interface CollectionGridProps {
 
 export default function CollectionGrid({ items, collectionKey }: CollectionGridProps) {
   if (!items || items.length === 0) {
-    return <p className="text-center text-muted-foreground mt-8">No items in this collection yet.</p>;
+    return <p className="text-center text-card-foreground/60 mt-8">No items in this collection yet.</p>;
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {items.map(item => (
         <Link key={item.id} href={`/item-details?collection=${collectionKey}&id=${item.id}`} className="block group">
-          <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full bg-card/50 group-hover:bg-card/90">
+          <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full bg-card/80 group-hover:bg-card border-none">
             {item.imageUrl && (
               <div className="relative w-full h-48">
                 <Image
@@ -33,14 +33,14 @@ export default function CollectionGrid({ items, collectionKey }: CollectionGridP
               </div>
             )}
             <CardHeader className="pb-4">
-              <CardTitle className="font-headline text-lg leading-tight">{item.title}</CardTitle>
+              <CardTitle className="font-headline text-lg leading-tight text-card-foreground">{item.title}</CardTitle>
               {item.author && <CardDescription>by {item.author}</CardDescription>}
               {item.year && <CardDescription>({item.year})</CardDescription>}
               {item.knownFor && <CardDescription>Known for: {item.knownFor}</CardDescription>}
               {item.from && <CardDescription>From: {item.from}</CardDescription>}
             </CardHeader>
             {item.content && (
-              <CardContent className="flex-grow text-sm text-muted-foreground">
+              <CardContent className="flex-grow text-sm text-card-foreground/80">
                 <p className="line-clamp-3">{item.content}</p>
               </CardContent>
             )}

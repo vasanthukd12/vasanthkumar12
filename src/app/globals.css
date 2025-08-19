@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 228 44% 98%; /* Lighter, cleaner background */
-    --foreground: 228 10% 20%;
-    --card: 228 44% 98%;
+    --background: 233 38% 18%; /* Dark Blue from design */
+    --foreground: 228 10% 85%;
+    --card: 0 0% 100%;
     --card-foreground: 228 10% 20%;
-    --popover: 228 44% 98%;
+    --popover: 0 0% 100%;
     --popover-foreground: 228 10% 20%;
-    --primary: 229 52% 65%; /* Softer primary color */
-    --primary-foreground: 0 0% 100%;
+    --primary: 190 75% 55%; /* Bright Cyan from design */
+    --primary-foreground: 233 38% 10%;
     --secondary: 228 20% 94%;
     --secondary-foreground: 228 10% 30%;
-    --muted: 228 20% 94%;
-    --muted-foreground: 228 10% 45%;
-    --accent: 349 52% 70%; /* Softer accent */
+    --muted: 228 10% 20%;
+    --muted-foreground: 228 10% 65%;
+    --accent: 349 52% 70%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 74% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 228 20% 90%;
-    --input: 228 20% 90%;
-    --ring: 229 52% 65%;
+    --border: 228 10% 25%;
+    --input: 240 4% 80%; /* Light grey for inputs in light cards */
+    --ring: 190 75% 60%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 228 10% 12%;
-    --foreground: 228 10% 95%;
-    --card: 228 10% 12%;
+    --background: 233 38% 18%;
+    --foreground: 228 10% 85%;
+    --card: 233 38% 22%;
     --card-foreground: 228 10% 95%;
-    --popover: 228 10% 12%;
+    --popover: 233 38% 18%;
     --popover-foreground: 228 10% 95%;
-    --primary: 229 52% 75%;
-    --primary-foreground: 229 52% 15%;
-    --secondary: 228 10% 20%;
+    --primary: 190 75% 55%;
+    --primary-foreground: 233 38% 10%;
+    --secondary: 228 10% 30%;
     --secondary-foreground: 228 10% 90%;
-    --muted: 228 10% 20%;
+    --muted: 228 10% 25%;
     --muted-foreground: 228 10% 65%;
     --accent: 349 52% 75%;
     --accent-foreground: 349 52% 15%;
     --destructive: 0 63% 40%;
     --destructive-foreground: 0 0% 100%;
-    --border: 228 10% 25%;
-    --input: 228 10% 25%;
-    --ring: 229 52% 75%;
+    --border: 228 10% 30%;
+    --input: 228 10% 30%;
+    --ring: 190 75% 60%;
   }
 }
 
@@ -56,4 +56,8 @@
   body {
     @apply bg-background text-foreground font-body;
   }
+}
+
+.bg-page-gradient {
+    background: linear-gradient(165deg, hsl(233, 38%, 28%) 0%, hsl(233, 38%, 18%) 40%, hsl(233, 38%, 18%) 100%);
 }

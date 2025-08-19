@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle, SlidersHorizontal, X } from 'lucide-react';
@@ -77,11 +77,32 @@ export default function ContentTabs({ collections, onAddItem, activeCollection, 
   
   const currentFilters = activeFilters[activeCollection] || [];
   const allCollectionKeys = [...publicCollections, ...(isLoggedIn ? privateCollections : [])];
+  
+  const visibleCollectionKeys = publicCollections.filter(key => collections[key]?.length > 0);
+  if(isLoggedIn) {
+      privateCollections.forEach(key => {
+          if (collections[key]?.length > 0) {
+              visibleCollectionKeys.push(key);
+          }
+      })
+  }
+
 
   return (
     <Tabs value={activeCollection} onValueChange={(val) => onSetActiveCollection(val as CollectionKey)}>
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <h2 className="text-2xl font-headline capitalize">{activeCollection.replace('hidden', 'Private ')}</h2>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+          <TabsList className="bg-transparent p-0 border-b border-gray-200/20 rounded-none">
+             {visibleCollectionKeys.map(key => (
+                 <TabsTrigger 
+                    key={key} 
+                    value={key}
+                    className="capitalize text-muted-foreground data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+                >
+                    {key.replace('hidden', 'Private ')}
+                </TabsTrigger>
+             ))}
+          </TabsList>
+
         <div className="flex items-center gap-2">
             <Sheet open={showFilters} onOpenChange={setShowFilters}>
                 <SheetTrigger asChild>
@@ -122,6 +143,14 @@ export default function ContentTabs({ collections, onAddItem, activeCollection, 
                     </div>
                 </SheetContent>
             </Sheet>
+            {isLoggedIn && (
+                <AddItemDialog collections={collections} onAddItem={onAddItem}>
+                    <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                       <PlusCircle className="mr-2 h-4 w-4" /> 
+                       Add Item
+                    </Button>
+                </AddItemDialog>
+            )}
         </div>
       </div>
 

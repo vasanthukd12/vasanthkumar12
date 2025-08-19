@@ -1,13 +1,13 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import ContentTabs from '@/components/profile/ContentTabs';
 import { initialProfileData, initialCollections } from '@/lib/data';
 import type { ProfileData, Collections } from '@/lib/types';
-import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import Nav from '@/components/profile/Nav';
-import { Home as HomeIcon } from 'lucide-react';
+import TopNav from '@/components/profile/TopNav';
+import ProfileHeader from '@/components/profile/ProfileHeader';
+import ProfileCard from '@/components/profile/ProfileCard';
+import { Card } from '@/components/ui/card';
 
 export default function Home() {
   const [profile, setProfile] = useState<ProfileData>(initialProfileData);
@@ -37,43 +37,34 @@ export default function Home() {
     return null; // or a loading spinner
   }
 
-  const backgroundStyle: React.CSSProperties =
-    profile.background.type === 'color'
-      ? { backgroundColor: profile.background.value }
-      : { backgroundImage: `url(${profile.background.value})`, backgroundSize: 'cover', backgroundPosition: 'center' };
-
   return (
-    <SidebarProvider>
-       <div style={backgroundStyle} className="min-h-screen transition-all duration-500">
-        <div className="min-h-screen bg-background/80 backdrop-blur-sm">
-            <Sidebar>
-                <Nav 
-                    profile={profile} 
-                    onProfileUpdate={handleProfileUpdate}
-                    collections={collections}
+    <div className="min-h-screen bg-page-gradient text-foreground">
+      <TopNav profile={profile} />
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <ProfileHeader profile={profile} onProfileUpdate={handleProfileUpdate} />
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start -mt-16">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+            <Card className="bg-card text-card-foreground p-4 sm:p-6">
+                <ContentTabs 
+                    collections={collections} 
+                    onAddItem={handleAddItem} 
                     activeCollection={activeCollection}
                     onSetActiveCollection={setActiveCollection}
-                    onAddItem={handleAddItem}
                 />
-            </Sidebar>
-            <div className="relative flex min-h-svh flex-1 flex-col bg-transparent">
-                <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background/60 px-4 backdrop-blur-sm md:px-6">
-                    <SidebarTrigger className="md:hidden">
-                        <HomeIcon className="h-6 w-6" />
-                    </SidebarTrigger>
-                    <div/>
-                </header>
-                <main className="container mx-auto px-4 py-8">
-                    <ContentTabs 
-                        collections={collections} 
-                        onAddItem={handleAddItem} 
-                        activeCollection={activeCollection}
-                        onSetActiveCollection={setActiveCollection}
-                    />
-                </main>
-            </div>
+            </Card>
+          </div>
+          
+          {/* Side Card */}
+          <div className="lg:col-span-1 sticky top-24">
+             <ProfileCard collections={collections} />
+          </div>
         </div>
-      </div>
-    </SidebarProvider>
+      </main>
+      <footer className="py-8">
+        {/* Footer content can go here */}
+      </footer>
+    </div>
   );
 }
