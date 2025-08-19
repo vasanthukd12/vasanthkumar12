@@ -22,13 +22,14 @@ import {
 interface ContentTabsProps {
   collections: Collections;
   onAddItem: (collection: keyof Collections, item: any) => void;
+  activeCollection: keyof Collections;
+  onSetActiveCollection: (collection: keyof Collections) => void;
 }
 
 type CollectionKey = keyof Collections;
 
-export default function ContentTabs({ collections, onAddItem }: ContentTabsProps) {
+export default function ContentTabs({ collections, onAddItem, activeCollection, onSetActiveCollection }: ContentTabsProps) {
   const { isLoggedIn } = useAuth();
-  const [activeTab, setActiveTab] = useState<string>('books');
   const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>({});
   const [showFilters, setShowFilters] = useState(false);
 
@@ -74,15 +75,13 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
     </TabsContent>
   );
   
-  const currentFilters = activeFilters[activeTab] || [];
+  const currentFilters = activeFilters[activeCollection] || [];
+  const allCollectionKeys = [...publicCollections, ...(isLoggedIn ? privateCollections : [])];
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab}>
+    <Tabs value={activeCollection} onValueChange={(val) => onSetActiveCollection(val as CollectionKey)}>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <TabsList className="overflow-x-auto max-w-full">
-          {publicCollections.map(key => <TabsTrigger key={key} value={key} className="capitalize">{key.replace(/([A-Z])/g, ' $1')}</TabsTrigger>)}
-          {isLoggedIn && privateCollections.map(key => <TabsTrigger key={key} value={key} className="capitalize text-accent-foreground/80">{key.replace('hidden', 'Private ')}</TabsTrigger>)}
-        </TabsList>
+        <h2 className="text-2xl font-headline capitalize">{activeCollection.replace('hidden', 'Private ')}</h2>
         <div className="flex items-center gap-2">
             <Sheet open={showFilters} onOpenChange={setShowFilters}>
                 <SheetTrigger asChild>
@@ -98,7 +97,7 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
                     <SheetHeader>
                         <SheetTitle>Filter by Hashtag</SheetTitle>
                         <SheetDescription>
-                            Select hashtags to filter the items in the &quot;{activeTab}&quot; collection.
+                            Select hashtags to filter the items in the &quot;{activeCollection}&quot; collection.
                         </SheetDescription>
                     </SheetHeader>
                     <div className="py-4">
@@ -107,7 +106,7 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
                             <Badge
                                 key={tag}
                                 variant={currentFilters.includes(tag) ? 'default' : 'secondary'}
-                                onClick={() => toggleFilter(activeTab, tag)}
+                                onClick={() => toggleFilter(activeCollection, tag)}
                                 className="cursor-pointer transition-colors"
                             >
                                 {tag}
@@ -115,7 +114,7 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
                             ))}
                         </div>
                         {currentFilters.length > 0 && (
-                             <Button variant="ghost" size="sm" onClick={() => clearFilters(activeTab)} className="mt-4 text-destructive hover:text-destructive">
+                             <Button variant="ghost" size="sm" onClick={() => clearFilters(activeCollection)} className="mt-4 text-destructive hover:text-destructive">
                                 <X className="mr-2 h-4 w-4" />
                                 Clear Filters
                             </Button>
@@ -123,18 +122,10 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
                     </div>
                 </SheetContent>
             </Sheet>
-            {isLoggedIn && (
-            <AddItemDialog collections={collections} onAddItem={onAddItem}>
-                <Button size="sm">
-                <PlusCircle className="mr-2 h-4 w-4" /> Add Item
-                </Button>
-            </AddItemDialog>
-            )}
         </div>
       </div>
 
-      {publicCollections.map(key => renderTabContent(key))}
-      {isLoggedIn && privateCollections.map(key => renderTabContent(key))}
+      {allCollectionKeys.map(key => renderTabContent(key))}
     </Tabs>
   );
 }
