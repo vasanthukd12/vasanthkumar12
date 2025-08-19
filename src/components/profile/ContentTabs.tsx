@@ -69,7 +69,7 @@ export default function ContentTabs({ collections, onAddItem, activeCollection, 
   };
   
   const renderTabContent = (key: CollectionKey) => (
-    <TabsContent value={key} className="mt-6 focus-visible:ring-0">
+    <TabsContent key={key} value={key} className="mt-6 focus-visible:ring-0">
       {key === 'ideas' && isLoggedIn && <IdeaGenerator />}
       <CollectionGrid items={getFilteredData(key)} collectionKey={key} />
     </TabsContent>
