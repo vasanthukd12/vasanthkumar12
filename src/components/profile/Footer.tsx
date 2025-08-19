@@ -30,8 +30,8 @@ export default function Footer({ footerData, onFooterUpdate }: FooterProps) {
                             <ul className="mt-4 space-y-2">
                                 {footerData.otherLinks.map(link => (
                                      <li key={link.title}>
-                                        <Link href={link.url} legacyBehavior>
-                                            <a className="text-muted-foreground hover:text-primary transition-colors">{link.title}</a>
+                                        <Link href={link.url} className="text-muted-foreground hover:text-primary transition-colors">
+                                            {link.title}
                                         </Link>
                                      </li>
                                 ))}
@@ -40,9 +40,9 @@ export default function Footer({ footerData, onFooterUpdate }: FooterProps) {
                         <div>
                              <h4 className="font-semibold text-foreground">Connect</h4>
                              <div className="flex items-center gap-4 mt-4">
-                                <a href={footerData.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Twitter size={20} /></a>
-                                <a href={footerData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Github size={20} /></a>
-                                <a href={footerData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Linkedin size={20} /></a>
+                                <Link href={footerData.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Twitter size={20} /></Link>
+                                <Link href={footerData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Github size={20} /></Link>
+                                <Link href={footerData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Linkedin size={20} /></Link>
                                 <a href={`mailto:${footerData.contactEmail}`} className="text-muted-foreground hover:text-primary transition-colors"><Mail size={20} /></a>
                              </div>
                         </div>
