@@ -7,9 +7,10 @@ import { Badge } from '@/components/ui/badge';
 
 interface CollectionGridProps {
   items: any[];
+  collectionKey: string;
 }
 
-export default function CollectionGrid({ items }: CollectionGridProps) {
+export default function CollectionGrid({ items, collectionKey }: CollectionGridProps) {
   if (!items || items.length === 0) {
     return <p className="text-center text-muted-foreground mt-8">No items in this collection yet.</p>;
   }
@@ -17,7 +18,7 @@ export default function CollectionGrid({ items }: CollectionGridProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
       {items.map(item => (
-        <Link key={item.id} href="/item-details" className="block">
+        <Link key={item.id} href={`/item-details?collection=${collectionKey}&id=${item.id}`} className="block">
           <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
             {item.imageUrl && (
               <div className="relative w-full h-48">

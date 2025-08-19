@@ -64,7 +64,7 @@ export default function ContentTabs({ collections, onAddItem }: ContentTabsProps
         ))}
       </div>
       {key === 'ideas' && isLoggedIn && <IdeaGenerator />}
-      <CollectionGrid items={getFilteredData(key)} />
+      <CollectionGrid items={getFilteredData(key)} collectionKey={key} />
     </TabsContent>
   );
 
