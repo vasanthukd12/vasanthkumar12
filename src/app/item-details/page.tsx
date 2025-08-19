@@ -10,7 +10,7 @@ import type { Collections } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Edit, Trash2 } from 'lucide-react';
+import { Edit, Trash2, ArrowLeft } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -92,7 +92,7 @@ function ItemDetailsComponent() {
           <CardContent>
             <p className="text-muted-foreground mb-6">The item you are looking for could not be found.</p>
             <Button asChild>
-              <Link href="/">Return to Profile</Link>
+              <Link href="/"><ArrowLeft className="mr-2 h-4 w-4"/>Return to Profile</Link>
             </Button>
           </CardContent>
         </Card>
@@ -105,46 +105,52 @@ function ItemDetailsComponent() {
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
-      <Card className="w-full max-w-4xl mx-auto">
+       <Button variant="outline" asChild className="absolute top-4 left-4">
+            <Link href="/"><ArrowLeft className="mr-2 h-4 w-4"/>Back to Profile</Link>
+        </Button>
+      <Card className="w-full max-w-4xl mx-auto mt-16">
         <CardHeader className="relative">
           {isLoggedIn && (
             <div className="absolute top-4 right-4 flex items-center gap-2">
-                <Button variant="ghost" size="icon" onClick={() => setIsEditing(!isEditing)}>
-                    <Edit className="h-5 w-5" />
+                <Button variant={isEditing ? 'default' : 'ghost'} size="sm" onClick={() => setIsEditing(!isEditing)}>
+                    <Edit className="h-4 w-4 mr-2" />
+                    {isEditing ? 'Cancel' : 'Edit'}
                 </Button>
-                <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-5 w-5" />
-                        </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                        <AlertDialogHeader>
-                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                This action cannot be undone. This will permanently delete this item from your collection.
-                            </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
+                {!isEditing && (
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                                <Trash2 className="h-4 w-4 mr-2" /> Delete
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete this item from your collection.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                )}
             </div>
           )}
           {isEditing ? (
-             <div className="grid gap-2">
+             <div className="grid gap-2 pr-40">
                 <Label htmlFor="title">Title</Label>
-                <Input id="title" value={editedItem.title} onChange={handleInputChange} className="text-3xl font-headline"/>
+                <Input id="title" value={editedItem.title} onChange={handleInputChange} className="text-3xl font-headline h-auto py-2"/>
              </div>
           ) : (
-             <CardTitle className="font-headline text-3xl pr-12">{item.title}</CardTitle>
+             <CardTitle className="font-headline text-3xl pr-40">{item.title}</CardTitle>
           )}
           
           {item.author && (
             isEditing ? (
-                <div className="grid gap-2 mt-2">
+                <div className="grid gap-2 mt-2 pr-40">
                     <Label htmlFor="author">Author</Label>
                     <Input id="author" value={editedItem.author} onChange={handleInputChange} />
                 </div>
@@ -177,7 +183,7 @@ function ItemDetailsComponent() {
                         <Textarea id="content" value={editedItem.content || ''} onChange={handleInputChange} rows={10} placeholder="Enter book content..."/>
                     </div>
                 ): (
-                    <p className="text-muted-foreground whitespace-pre-wrap">
+                    <p className="text-muted-foreground whitespace-pre-wrap leading-relaxed">
                     {item.content || `This is a placeholder for the book's content. In a real application, the full text of the book would be displayed here for the user to read.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit...`}
                     </p>
                 )}
@@ -190,7 +196,7 @@ function ItemDetailsComponent() {
                        <Textarea id="content" value={editedItem.content} onChange={handleInputChange} rows={5}/>
                    </div>
                ): (
-                <p className="text-muted-foreground whitespace-pre-wrap">{item.content}</p>
+                <p className="text-muted-foreground whitespace-pre-wrap leading-relaxed">{item.content}</p>
                )
             )}
             
@@ -208,14 +214,11 @@ function ItemDetailsComponent() {
                     <Badge key={tag} variant="secondary">{tag.startsWith('#') ? tag : `${tag}`}</Badge>
                 ))}
             </div>
-            <div className="w-full flex justify-between items-center mt-4">
-                <Button variant="outline" asChild>
-                    <Link href="/">Back to Profile</Link>
-                </Button>
-                {isEditing && (
+             {isEditing && (
+                <div className="w-full flex justify-end items-center mt-4">
                     <Button onClick={handleSave}>Save Changes</Button>
-                )}
-            </div>
+                </div>
+            )}
         </CardFooter>
       </Card>
     </div>

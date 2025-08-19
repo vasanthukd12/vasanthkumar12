@@ -16,39 +16,41 @@ export default function CollectionGrid({ items, collectionKey }: CollectionGridP
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
       {items.map(item => (
-        <Link key={item.id} href={`/item-details?collection=${collectionKey}&id=${item.id}`} className="block">
-          <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+        <Link key={item.id} href={`/item-details?collection=${collectionKey}&id=${item.id}`} className="block group">
+          <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-full bg-card/50 group-hover:bg-card/90">
             {item.imageUrl && (
               <div className="relative w-full h-48">
                 <Image
                   src={item.imageUrl}
                   alt={item.title}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   data-ai-hint={item['data-ai-hint']}
                 />
               </div>
             )}
-            <CardHeader>
-              <CardTitle className="font-headline text-lg">{item.title}</CardTitle>
+            <CardHeader className="pb-4">
+              <CardTitle className="font-headline text-lg leading-tight">{item.title}</CardTitle>
               {item.author && <CardDescription>by {item.author}</CardDescription>}
               {item.year && <CardDescription>({item.year})</CardDescription>}
               {item.knownFor && <CardDescription>Known for: {item.knownFor}</CardDescription>}
               {item.from && <CardDescription>From: {item.from}</CardDescription>}
             </CardHeader>
             {item.content && (
-              <CardContent className="flex-grow">
-                <p className="text-sm text-muted-foreground">{item.content}</p>
+              <CardContent className="flex-grow text-sm text-muted-foreground">
+                <p className="line-clamp-3">{item.content}</p>
               </CardContent>
             )}
-            <CardFooter className="flex flex-wrap gap-2 mt-auto pt-4">
-              {item.hashtags.map((tag: string) => (
-                <Badge key={tag} variant="secondary">{tag}</Badge>
-              ))}
-            </CardFooter>
+            {item.hashtags && item.hashtags.length > 0 && (
+                <CardFooter className="flex flex-wrap gap-2 pt-4">
+                {item.hashtags.map((tag: string) => (
+                    <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                ))}
+                </CardFooter>
+            )}
           </Card>
         </Link>
       ))}

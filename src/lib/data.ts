@@ -5,7 +5,7 @@ export const initialProfileData: ProfileData = {
   description: 'Welcome to my personal space. Here you will find a collection of things I love, ideas I am exploring, and moments I have captured.',
   background: {
     type: 'color',
-    value: '#F4F5F9',
+    value: '#18181b', // A dark, modern background
   },
 };
 

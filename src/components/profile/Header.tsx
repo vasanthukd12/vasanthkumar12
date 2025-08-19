@@ -16,14 +16,14 @@ export default function Header({ profile, onProfileUpdate }: HeaderProps) {
   const { isLoggedIn, logout } = useAuth();
 
   return (
-    <header className="container mx-auto p-4 md:p-8 text-center border-b border-border/50">
-      <div className="absolute top-4 right-4">
+    <header className="container mx-auto p-4 md:p-8 text-center border-b border-border/50 relative">
+      <div className="absolute top-4 right-4 flex items-center gap-2">
         {isLoggedIn ? (
-          <Button variant="ghost" onClick={logout}>
+          <Button variant="ghost" size="sm" onClick={logout}>
             <LogOut className="mr-2 h-4 w-4" /> Logout
           </Button>
         ) : (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" size="sm">
             <Link href="/login">
               <LogIn className="mr-2 h-4 w-4" /> Admin Login
             </Link>
@@ -31,11 +31,11 @@ export default function Header({ profile, onProfileUpdate }: HeaderProps) {
         )}
       </div>
       
-      <div className="relative inline-block">
+      <div className="relative inline-block group">
         <h1 className="text-4xl md:text-6xl font-headline text-foreground">{profile.title}</h1>
         {isLoggedIn && (
            <EditProfileDialog profile={profile} onProfileUpdate={onProfileUpdate}>
-             <Button variant="ghost" size="icon" className="absolute -top-2 -right-10 text-muted-foreground hover:text-foreground">
+             <Button variant="ghost" size="icon" className="absolute -top-2 -right-10 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
                <Edit className="h-5 w-5" />
              </Button>
            </EditProfileDialog>
