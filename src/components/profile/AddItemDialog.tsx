@@ -39,6 +39,20 @@ export default function AddItemDialog({ children, collections, onAddItem }: AddI
     setFormData({ ...formData, isPrivate: checked });
   }
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && file.type === 'text/plain') {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const content = event.target?.result as string;
+            setFormData({...formData, content});
+        };
+        reader.readAsText(file);
+    } else if (file) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Please upload a valid .txt file.' });
+    }
+  }
+
   const handleSave = () => {
     if (!collectionType) {
       toast({ variant: 'destructive', title: 'Error', description: 'Please select a collection type.' });
@@ -83,7 +97,11 @@ export default function AddItemDialog({ children, collections, onAddItem }: AddI
           <>
             <Label htmlFor="author">Author</Label>
             <Input id="author" onChange={handleInputChange} />
-            <Label htmlFor="imageUrl">Image URL</Label>
+            <Label htmlFor="content">Book Content or Note</Label>
+            <Textarea id="content" placeholder="Paste your book content or notes here..." value={formData.content || ''} onChange={handleInputChange} rows={8}/>
+            <Label htmlFor="fileUpload" className="text-center text-sm text-muted-foreground">Or upload a .txt file</Label>
+            <Input id="fileUpload" type="file" accept=".txt" onChange={handleFileChange} />
+            <Label htmlFor="imageUrl">Image URL (Optional)</Label>
             <Input id="imageUrl" placeholder="https://placehold.co/300x450.png" onChange={handleInputChange} />
           </>
         );
@@ -140,7 +158,7 @@ export default function AddItemDialog({ children, collections, onAddItem }: AddI
           <DialogTitle>Add New Item</DialogTitle>
           <DialogDescription>Add a new item to one of your collections.</DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-4">
           <Label htmlFor="collectionType">Collection</Label>
           <Select onValueChange={(value: keyof Collections) => setCollectionType(value)}>
             <SelectTrigger>

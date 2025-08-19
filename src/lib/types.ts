@@ -30,6 +30,7 @@ interface ContentItem {
 export interface Book extends ContentItem {
   author: string;
   imageUrl: string;
+  content?: string;
 }
 
 export interface Show extends ContentItem {

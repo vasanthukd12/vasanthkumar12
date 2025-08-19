@@ -25,11 +25,11 @@ export const initialFooterData: FooterData = {
 
 export const initialCollections: Collections = {
   books: [
-    { id: 1, title: 'The Silent Patient', author: 'Alex Michaelides', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#thriller', '#mystery'], 'data-ai-hint': 'book cover' },
-    { id: 2, title: 'Sapiens: A Brief History of Humankind', author: 'Yuval Noah Harari', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#non-fiction', '#history'], 'data-ai-hint': 'book cover' },
+    { id: 1, title: 'The Silent Patient', author: 'Alex Michaelides', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#thriller', '#mystery'], 'data-ai-hint': 'book cover', content: 'This is a placeholder for the book\'s content...' },
+    { id: 2, title: 'Sapiens: A Brief History of Humankind', author: 'Yuval Noah Harari', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#non-fiction', '#history'], 'data-ai-hint': 'book cover', content: 'This is a placeholder for the book\'s content...' },
   ],
   hiddenBooks: [
-    { id: 101, title: 'Project Hail Mary', author: 'Andy Weir', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#scifi', '#favorite'], isPrivate: true, 'data-ai-hint': 'book cover' },
+    { id: 101, title: 'Project Hail Mary', author: 'Andy Weir', imageUrl: 'https://placehold.co/300x450.png', hashtags: ['#scifi', '#favorite'], isPrivate: true, 'data-ai-hint': 'book cover', content: 'This is a placeholder for the book\'s content...' },
   ],
   shows: [
     { id: 1, title: 'Breaking Bad', year: 2008, imageUrl: 'https://placehold.co/400x600.png', hashtags: ['#drama', '#crime'], 'data-ai-hint': 'tv series poster' },
