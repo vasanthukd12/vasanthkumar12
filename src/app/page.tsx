@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -44,7 +45,7 @@ export default function Home() {
     <SidebarProvider>
        <div style={backgroundStyle} className="min-h-screen transition-all duration-500">
         <div className="min-h-screen bg-background/80 backdrop-blur-sm">
-            <Sidebar>
+            <Sidebar collapsible="offcanvas">
                 <Nav 
                     profile={profile} 
                     onProfileUpdate={handleProfileUpdate}
@@ -54,7 +55,7 @@ export default function Home() {
                     onAddItem={handleAddItem}
                 />
             </Sidebar>
-            <SidebarInset>
+            <div className="relative flex min-h-svh flex-1 flex-col bg-transparent">
                 <main className="container mx-auto px-4 py-8">
                     <ContentTabs 
                         collections={collections} 
@@ -63,7 +64,7 @@ export default function Home() {
                         onSetActiveCollection={setActiveCollection}
                     />
                 </main>
-            </SidebarInset>
+            </div>
         </div>
       </div>
     </SidebarProvider>
