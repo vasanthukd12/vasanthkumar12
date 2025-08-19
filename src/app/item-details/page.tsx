@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/context/AuthContext';
@@ -10,14 +10,26 @@ import type { Collections } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Edit } from 'lucide-react';
+import { Edit, Trash2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 function ItemDetailsComponent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const { isLoggedIn } = useAuth();
   const { toast } = useToast();
   
@@ -62,6 +74,14 @@ function ItemDetailsComponent() {
      toast({ title: 'Success', description: 'Item updated successfully. (Prototype: changes are not saved)'});
   };
 
+  const handleDelete = () => {
+    if (!item) return;
+    // This is where you would typically delete from a database.
+    // For this prototype, we just show a toast and redirect.
+    toast({ title: 'Success', description: 'Item deleted successfully. (Prototype: changes are not saved)'});
+    router.push('/');
+  };
+
   if (!item) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -88,9 +108,30 @@ function ItemDetailsComponent() {
       <Card className="w-full max-w-4xl mx-auto">
         <CardHeader className="relative">
           {isLoggedIn && (
-            <Button variant="ghost" size="icon" className="absolute top-4 right-4" onClick={() => setIsEditing(!isEditing)}>
-              <Edit className="h-5 w-5" />
-            </Button>
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+                <Button variant="ghost" size="icon" onClick={() => setIsEditing(!isEditing)}>
+                    <Edit className="h-5 w-5" />
+                </Button>
+                <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                            <Trash2 className="h-5 w-5" />
+                        </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete this item from your collection.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+            </div>
           )}
           {isEditing ? (
              <div className="grid gap-2">
