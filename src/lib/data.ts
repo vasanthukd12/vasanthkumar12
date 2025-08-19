@@ -1,4 +1,4 @@
-import type { ProfileData, Collections } from './types';
+import type { ProfileData, Collections, FooterData } from './types';
 
 export const initialProfileData: ProfileData = {
   title: 'Vasanth Kumar',
@@ -8,6 +8,20 @@ export const initialProfileData: ProfileData = {
     value: '#18181b', // A dark, modern background
   },
 };
+
+export const initialFooterData: FooterData = {
+    contactEmail: 'vasanth.kumar@example.com',
+    socialLinks: {
+        twitter: 'https://twitter.com/example',
+        github: 'https://github.com/example',
+        linkedin: 'https://linkedin.com/in/example',
+    },
+    otherLinks: [
+        { title: 'Portfolio', url: '#' },
+        { title: 'Blog', url: '#' },
+    ]
+};
+
 
 export const initialCollections: Collections = {
   books: [

@@ -2,16 +2,17 @@
 
 import React, { useState, useEffect } from 'react';
 import ContentTabs from '@/components/profile/ContentTabs';
-import { initialProfileData, initialCollections } from '@/lib/data';
-import type { ProfileData, Collections } from '@/lib/types';
+import { initialProfileData, initialCollections, initialFooterData } from '@/lib/data';
+import type { ProfileData, Collections, FooterData } from '@/lib/types';
 import TopNav from '@/components/profile/TopNav';
 import ProfileHeader from '@/components/profile/ProfileHeader';
-import ProfileCard from '@/components/profile/ProfileCard';
+import Footer from '@/components/profile/Footer';
 import { Card } from '@/components/ui/card';
 
 export default function Home() {
   const [profile, setProfile] = useState<ProfileData>(initialProfileData);
   const [collections, setCollections] = useState<Collections>(initialCollections);
+  const [footerData, setFooterData] = useState<FooterData>(initialFooterData);
   const [isClient, setIsClient] = useState(false);
   const [activeCollection, setActiveCollection] = useState<keyof Collections>('books');
 
@@ -21,6 +22,10 @@ export default function Home() {
 
   const handleProfileUpdate = (newProfileData: ProfileData) => {
     setProfile(newProfileData);
+  };
+  
+  const handleFooterUpdate = (newFooterData: FooterData) => {
+    setFooterData(newFooterData);
   };
 
   const handleAddItem = (collection: keyof Collections, item: any) => {
@@ -38,33 +43,23 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-page-gradient text-foreground">
+    <div className="min-h-screen bg-page-gradient text-foreground flex flex-col">
       <TopNav profile={profile} />
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
         <ProfileHeader profile={profile} onProfileUpdate={handleProfileUpdate} />
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start -mt-16">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-8">
-            <Card className="bg-card text-card-foreground p-4 sm:p-6">
-                <ContentTabs 
-                    collections={collections} 
-                    onAddItem={handleAddItem} 
-                    activeCollection={activeCollection}
-                    onSetActiveCollection={setActiveCollection}
-                />
-            </Card>
-          </div>
-          
-          {/* Side Card */}
-          <div className="lg:col-span-1 sticky top-24">
-             <ProfileCard collections={collections} />
-          </div>
+        <div className="lg:col-span-2 space-y-8 -mt-16">
+          <Card className="bg-card text-card-foreground p-4 sm:p-6">
+              <ContentTabs 
+                  collections={collections} 
+                  onAddItem={handleAddItem} 
+                  activeCollection={activeCollection}
+                  onSetActiveCollection={setActiveCollection}
+              />
+          </Card>
         </div>
       </main>
-      <footer className="py-8">
-        {/* Footer content can go here */}
-      </footer>
+      <Footer footerData={footerData} onFooterUpdate={handleFooterUpdate} />
     </div>
   );
 }

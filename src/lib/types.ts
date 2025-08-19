@@ -7,6 +7,19 @@ export interface ProfileData {
   };
 }
 
+export interface FooterData {
+    contactEmail: string;
+    socialLinks: {
+        twitter: string;
+        github: string;
+        linkedin: string;
+    },
+    otherLinks: {
+        title: string;
+        url: string;
+    }[]
+}
+
 interface ContentItem {
   id: number;
   title: string;
